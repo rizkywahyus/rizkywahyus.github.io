@@ -103,6 +103,7 @@ export const SOCIAL_LINKS = [
 ];
 
 // ─── Internal Projects ───
+// Optional preview: put a 1280x800 image in public/projects/, then set `image` and `imageAlt`.
 export const INTERNAL_PROJECTS = [
   {
     year: "2026",
@@ -115,6 +116,15 @@ export const INTERNAL_PROJECTS = [
       ios: "https://apps.apple.com/id/app/stori-studio-gas-shoot/id6759705626",
     },
     websiteUrl: "https://storistudio.id",
+    image: "/projects/stori-studio.webp",
+    imageAlt: "Stori Studio website and mobile app home screen",
+  },
+  {
+    year: "2026",
+    client: "PT. Perusahaan Gas Negara",
+    project: "Pigging Monitoring System",
+    tech: ["ReactJS", "ASP.NET", "Flutter", "MQTT"],
+    role: "Tech Lead",
   },
   {
     year: "2025",
@@ -122,6 +132,8 @@ export const INTERNAL_PROJECTS = [
     project: "Dzikra - Islamic habit building apps",
     tech: ["Flutter", "Firebase", "Java Spring Boot"],
     role: "Tech Lead",
+    image: "/projects/dzikra.webp",
+    imageAlt: "Dzikra website and mobile app habit streak screen",
     storeLinks: {
       android: "https://play.google.com/store/apps/details?id=id.bigio.dzikra&hl=id",
       ios: "https://apps.apple.com/id/app/dzikra-quran-dzikir-habit/id1578710750",
@@ -132,27 +144,31 @@ export const INTERNAL_PROJECTS = [
     year: "2024",
     client: "PT. Gapura Angkasa",
     project: "JOUMPA - Airport assistance service system",
-    tech: ["Flutter", "Firebase", "Java Spring Boot"],
+    tech: ["Flutter", "Firebase", "Java Spring Boot", "Doku Payment Gateway"],
     role: "Tech Lead",
     storeLinks: {
       android: "https://play.google.com/store/apps/details?id=id.bigio.gapura.joumpa&hl=id",
       ios: "https://apps.apple.com/id/app/joumpa-for-customer/id1600399708",
     },
     websiteUrl: "https://joumpa.com",
+    image: "/projects/joumpa.webp",
+    imageAlt: "JOUMPA booking website and mobile app welcome screen",
   },
   {
     year: "2023",
     client: "PT. Adaro Mining Technologies",
     project: "AWS - Adaro Water Solutions System",
-    tech: ["Java Spring Boot"],
+    tech: ["Java Spring Boot", "ReactJS", "GCP", "Google BigQuery", "Google App Engine"],
     role: "Tech Lead"
   },
   {
     year: "2023",
     client: "PT. Bejana Inovasi Global",
     project: "Hifz - Qur'an memorizing apps",
-    tech: ["Flutter", "Firebase", "Express"],
+    tech: ["Flutter", "Firebase", "ExpressJS"],
     role: "Tech Lead",
+    image: "/projects/hifz.webp",
+    imageAlt: "Hifz mobile app memorization and program screens",
     storeLinks: {
       android: "https://play.google.com/store/apps/details?id=id.bigio.dzikra.quran&hl=id",
       ios: "https://apps.apple.com/id/app/hifz-hafalan-quran-modern/id6477821048",
@@ -169,7 +185,7 @@ export const INTERNAL_PROJECTS = [
     year: "2021",
     client: "PT. Bio Farma",
     project: "TJSL - Corporate Social Responsibility (CSR) System",
-    tech: ["ASP.NET"],
+    tech: ["ASP.NET", "ReactJS"],
     role: "Software Engineer"
   },
   {

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { Fragment, useState, useRef, useEffect } from "react";
 import { INTERNAL_PROJECTS } from "../constants/data";
 
 // Custom eased smooth scroll — slower mid-scroll, snappy at the end
@@ -26,6 +26,8 @@ function smoothScrollTo(targetY, duration = 600) {
 export default function InternalProjects() {
   const [isExpanded, setIsExpanded] = useState(false);
   const [visibleCount, setVisibleCount] = useState(3);
+  // Open previews by row index; the first starts open so visitors see that previews exist
+  const [openPreviews, setOpenPreviews] = useState({ 0: true });
   const sectionRef = useRef(null);
   const buttonRef = useRef(null);
   const tbodyRef = useRef(null);
@@ -33,7 +35,7 @@ export default function InternalProjects() {
   // Animate rows stepping in (staggered) when expanding
   useEffect(() => {
     if (!tbodyRef.current) return;
-    const rows = tbodyRef.current.querySelectorAll("tr");
+    const rows = tbodyRef.current.querySelectorAll("tr[data-project]");
     rows.forEach((row, i) => {
       row.style.opacity = "0";
       row.style.transform = "translateY(12px)";
@@ -46,6 +48,9 @@ export default function InternalProjects() {
       }, delay);
     });
   }, [visibleCount]);
+
+  const togglePreview = (idx) =>
+    setOpenPreviews((open) => ({ ...open, [idx]: !open[idx] }));
 
   const handleToggle = () => {
     if (isExpanded) {
@@ -86,8 +91,8 @@ export default function InternalProjects() {
         Relevant_Projects
       </h2>
       <div className="brutalist-border bg-background dark:bg-[#181818] overflow-x-auto">
-        <table className="w-full text-left border-collapse min-w-[800px]">
-          <thead>
+        <table className="block md:table w-full text-left border-collapse md:min-w-[800px]">
+          <thead className="hidden md:table-header-group">
             <tr className="bg-black text-white dark:bg-white dark:text-black border-b-[3px] border-black dark:border-white">
               <th className="py-4 px-6 font-headline font-bold uppercase tracking-wider text-xl w-24">Year</th>
               <th className="py-4 px-6 font-headline font-bold uppercase tracking-wider text-xl w-64">Client</th>
@@ -95,76 +100,124 @@ export default function InternalProjects() {
               <th className="py-4 px-6 font-headline font-bold uppercase tracking-wider text-xl w-48">Role</th>
             </tr>
           </thead>
-          <tbody ref={tbodyRef}>
-            {displayedProjects.map((proj, idx) => (
-              <tr
-                key={idx}
-                className="border-b-2 border-dashed border-black dark:border-white hover:bg-primary-container hover:text-black transition-colors group cursor-default"
-              >
-                <td className="py-6 px-6 font-mono font-bold text-xl">{proj.year}</td>
-                <td className="py-6 px-6 font-headline font-bold text-lg leading-tight w-64">
-                  {proj.client}
-                </td>
-                <td className="py-6 px-6">
-                  <div className="flex flex-col gap-3">
-                    <span className="font-body text-xl font-medium tracking-tight leading-snug">
-                      {proj.project}
-                    </span>
-                    {proj.tech.length > 0 && (
-                      <div className="flex gap-2 flex-wrap">
-                        {proj.tech.map(t => (
-                          <span key={t} className="font-label text-xs font-bold border-2 border-black dark:border-white group-hover:border-black px-2 py-0.5 uppercase tracking-wider">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                    {(proj.storeLinks || proj.websiteUrl) && (
-                      <div className="flex gap-2 flex-wrap">
-                        {proj.websiteUrl && (
-                          <a
-                            href={proj.websiteUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-label text-xs font-bold border-2 border-black dark:border-white group-hover:border-black px-2 py-0.5 uppercase tracking-wider bg-black text-white dark:bg-white dark:text-black hover:opacity-80 transition-opacity"
-                            onClick={e => e.stopPropagation()}
-                          >
-                            ↗ Website
-                          </a>
+          <tbody ref={tbodyRef} className="block md:table-row-group">
+            {displayedProjects.map((proj, idx) => {
+              const isOpen = Boolean(proj.image && openPreviews[idx]);
+              const divider = "border-b-2 border-dashed border-black dark:border-white";
+              return (
+                <Fragment key={idx}>
+                  <tr
+                    data-project
+                    onClick={proj.image ? () => togglePreview(idx) : undefined}
+                    className={`block py-6 md:py-0 md:table-row hover:bg-primary-container hover:text-black transition-colors group ${proj.image ? "cursor-pointer" : `cursor-default ${divider}`}`}
+                  >
+                    <td className="block md:table-cell px-6 md:py-6 font-mono font-bold text-xl">{proj.year}</td>
+                    <td className="block md:table-cell px-6 pt-1 md:py-6 font-headline font-bold text-lg leading-tight md:w-64">
+                      {proj.client}
+                    </td>
+                    <td className="block md:table-cell px-6 py-4 md:py-6">
+                      <div className="flex flex-col gap-3">
+                        <span className="font-body text-xl font-medium tracking-tight leading-snug">
+                          {proj.project}
+                        </span>
+                        {proj.tech.length > 0 && (
+                          <div className="flex gap-2 flex-wrap">
+                            {proj.tech.map(t => (
+                              <span key={t} className="font-label text-xs font-bold border-2 border-black dark:border-white group-hover:border-black px-2 py-0.5 uppercase tracking-wider">
+                                {t}
+                              </span>
+                            ))}
+                          </div>
                         )}
-                        {proj.storeLinks && (
-                          <>
-                            <a
-                              href={proj.storeLinks.android}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="font-label text-xs font-bold border-2 border-black dark:border-white group-hover:border-black px-2 py-0.5 uppercase tracking-wider bg-black text-white dark:bg-white dark:text-black hover:opacity-80 transition-opacity"
-                              onClick={e => e.stopPropagation()}
-                            >
-                              ▶ Google Play
-                            </a>
-                            <a
-                              href={proj.storeLinks.ios}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="font-label text-xs font-bold border-2 border-black dark:border-white group-hover:border-black px-2 py-0.5 uppercase tracking-wider bg-black text-white dark:bg-white dark:text-black hover:opacity-80 transition-opacity"
-                              onClick={e => e.stopPropagation()}
-                            >
-                               App Store
-                            </a>
-                          </>
+                        {(proj.image || proj.storeLinks || proj.websiteUrl) && (
+                          <div className="flex gap-2 flex-wrap">
+                            {proj.image && (
+                              // The click bubbles to the row, which toggles the preview
+                              <button
+                                type="button"
+                                aria-expanded={isOpen}
+                                aria-controls={`preview-${idx}`}
+                                className="font-label text-xs font-bold border-2 border-black dark:border-white group-hover:border-black pl-2 pr-1 py-0.5 uppercase tracking-wider bg-primary-container text-black inline-flex items-center gap-1"
+                              >
+                                Preview
+                                <span
+                                  className={`material-symbols-outlined !text-base !leading-none transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`}
+                                  aria-hidden="true"
+                                >
+                                  expand_more
+                                </span>
+                              </button>
+                            )}
+                            {proj.websiteUrl && (
+                              <a
+                                href={proj.websiteUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-label text-xs font-bold border-2 border-black dark:border-white group-hover:border-black px-2 py-0.5 uppercase tracking-wider bg-black text-white dark:bg-white dark:text-black hover:opacity-80 transition-opacity"
+                                onClick={e => e.stopPropagation()}
+                              >
+                                ↗ Website
+                              </a>
+                            )}
+                            {proj.storeLinks && (
+                              <>
+                                <a
+                                  href={proj.storeLinks.android}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="font-label text-xs font-bold border-2 border-black dark:border-white group-hover:border-black px-2 py-0.5 uppercase tracking-wider bg-black text-white dark:bg-white dark:text-black hover:opacity-80 transition-opacity"
+                                  onClick={e => e.stopPropagation()}
+                                >
+                                  ▶ Google Play
+                                </a>
+                                <a
+                                  href={proj.storeLinks.ios}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="font-label text-xs font-bold border-2 border-black dark:border-white group-hover:border-black px-2 py-0.5 uppercase tracking-wider bg-black text-white dark:bg-white dark:text-black hover:opacity-80 transition-opacity"
+                                  onClick={e => e.stopPropagation()}
+                                >
+                                   App Store
+                                </a>
+                              </>
+                            )}
+                          </div>
                         )}
                       </div>
-                    )}
-                  </div>
-                </td>
-                <td className="py-6 px-6 font-body font-bold align-top w-48">
-                  <span className="border-[3px] border-black dark:border-white text-black dark:text-white group-hover:bg-black group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black px-3 py-1 text-sm inline-block text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] group-hover:shadow-none translate-x-0 translate-y-0 group-hover:translate-x-[4px] group-hover:translate-y-[4px] transition-all">
-                    {proj.role}
-                  </span>
-                </td>
-              </tr>
-            ))}
+                    </td>
+                    <td className="block md:table-cell px-6 md:py-6 font-body font-bold align-top md:w-48">
+                      <span className="border-[3px] border-black dark:border-white text-black dark:text-white group-hover:bg-black group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black px-3 py-1 text-sm inline-block text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] group-hover:shadow-none translate-x-0 translate-y-0 group-hover:translate-x-[4px] group-hover:translate-y-[4px] transition-all">
+                        {proj.role}
+                      </span>
+                    </td>
+                  </tr>
+                  {proj.image && (
+                    <tr id={`preview-${idx}`} className={`block md:table-row ${divider}`}>
+                      <td colSpan={2} className="hidden md:table-cell p-0" />
+                      <td colSpan={2} className="block md:table-cell p-0">
+                        <div
+                          className={`grid transition-all duration-300 motion-reduce:transition-none ${isOpen ? "grid-rows-[1fr] visible" : "grid-rows-[0fr] invisible"}`}
+                        >
+                          <div className="overflow-hidden">
+                            <div className="px-6 pb-6 md:pt-2">
+                              <img
+                                src={proj.image}
+                                alt={proj.imageAlt}
+                                width="1280"
+                                height="800"
+                                loading="lazy"
+                                decoding="async"
+                                className="block w-full h-auto border-[3px] border-black dark:border-white"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
       </div>
