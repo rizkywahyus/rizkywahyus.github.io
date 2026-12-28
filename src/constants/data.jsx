@@ -103,7 +103,7 @@ export const INTERNAL_PROJECTS = [
   },
   {
     year: "2026",
-    client: "PT. Perusahaan Gas Negara",
+    client: "PT. Indonesia Comnet Plus (PT. Pertamina Patra Niaga)",
     project: "Pigging Monitoring System",
     tech: ["ReactJS", "ASP.NET", "Flutter", "MQTT"],
     role: "Tech Lead",
@@ -233,7 +233,7 @@ export const INTERNAL_PROJECTS = [
   },
   {
     year: "2018",
-    client: "Badan Pengawasan Keuangan Republik Indonesia",
+    client: "Badan Pemeriksa Keuangan Republik Indonesia",
     project: "MELATI - IT Facility Complaint System for BPK RI",
     tech: ["ASP.NET"],
     role: "Software Engineer"

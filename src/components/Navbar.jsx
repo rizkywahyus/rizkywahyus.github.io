@@ -84,7 +84,7 @@ export default function Navbar() {
       </a>
 
       {/* Desktop Nav */}
-      <div className="hidden md:flex gap-8 items-center font-headline font-bold uppercase tracking-tighter">
+      <div className="hidden lg:flex gap-8 items-center font-headline font-bold uppercase tracking-tighter">
         {NAV_LINKS.map((link) => {
           const isActive = activeSection === link.href.substring(1);
           return (
@@ -121,7 +121,7 @@ export default function Navbar() {
           href="https://wa.me/6283834998685?text=Hi%20Rizky!%20Found%20your%20website%20and%20I'd%20love%20to%20chat%20about%20a%20potential%20project.%20Let's%20collaborate!"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden md:inline-block bg-yellow-400 text-black font-headline font-bold uppercase brutalist-border !border-black px-6 py-2 shadow-[8px_8px_0px_0px_#000000] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-x-[8px] active:translate-y-[8px] active:shadow-none transition-all"
+          className="hidden lg:inline-block bg-yellow-400 text-black font-headline font-bold uppercase brutalist-border !border-black px-6 py-2 shadow-[8px_8px_0px_0px_#000000] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-x-[8px] active:translate-y-[8px] active:shadow-none transition-all"
         >
           COLLABORATE
         </a>
@@ -129,7 +129,7 @@ export default function Navbar() {
         {/* Mobile Hamburger */}
         <button
           id="mobile-menu-toggle"
-          className="md:hidden brutalist-border !border-black p-2 bg-yellow-400 text-black"
+          className="lg:hidden brutalist-border !border-black p-2 bg-yellow-400 text-black"
           onClick={toggleMenu}
           aria-expanded={mobileOpen}
           aria-label="Toggle navigation menu"
@@ -142,7 +142,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Overlay */}
       {mobileOpen && (
-        <div className="absolute top-full left-0 w-full bg-background dark:bg-[#181818] border-b-4 border-black dark:border-white flex flex-col gap-4 p-6 font-headline font-bold uppercase tracking-tighter md:hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">
+        <div className="absolute top-full left-0 w-full bg-background dark:bg-[#181818] border-b-4 border-black dark:border-white flex flex-col gap-4 p-6 font-headline font-bold uppercase tracking-tighter lg:hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href.substring(1);
             return (
