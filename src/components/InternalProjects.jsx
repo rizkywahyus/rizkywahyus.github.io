@@ -87,7 +87,7 @@ export default function InternalProjects() {
 
   return (
     <section id="internal-projects" ref={sectionRef} className="py-20">
-      <h2 className="font-headline font-bold text-4xl md:text-6xl uppercase tracking-tighter mb-12 underline decoration-[6px] md:decoration-[8px] decoration-primary-container underline-offset-8">
+      <h2 className="font-headline font-bold text-[clamp(1.75rem,8.8vw,2.25rem)] leading-[1.1] md:text-6xl uppercase tracking-tighter mb-12 underline decoration-[6px] md:decoration-[8px] decoration-primary-container underline-offset-8">
         Relevant_Projects
       </h2>
       <div className="brutalist-border bg-background dark:bg-[#181818] overflow-x-auto">

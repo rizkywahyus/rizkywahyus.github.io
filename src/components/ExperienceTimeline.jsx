@@ -40,7 +40,7 @@ function TimelineEntry({ period, role, description, isFirst, structure, company,
 export default function ExperienceTimeline() {
   return (
     <div id="experience">
-      <h2 className="font-headline font-black text-6xl uppercase tracking-tighter mb-12">
+      <h2 className="font-headline font-black text-[clamp(3rem,16vw,3.75rem)] leading-none uppercase tracking-tighter mb-12">
         Experience
       </h2>
       <div className="space-y-12">

@@ -78,7 +78,7 @@ export default function Navbar() {
       {/* Logo */}
       <a
         href="#hero"
-        className="text-2xl font-black text-black dark:text-white uppercase font-headline tracking-tighter"
+        className="text-[clamp(1.125rem,5.8vw,1.5rem)] leading-8 font-black text-black dark:text-white uppercase font-headline tracking-tighter"
       >
         {SITE_CONFIG.name}
       </a>

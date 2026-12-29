@@ -3,9 +3,9 @@ export default function ContactForm() {
   const waUrl = `https://wa.me/6283834998685?text=${encodeURIComponent(waMessage)}`;
 
   return (
-    <div id="contact" className="bg-primary-container brutalist-border !border-black p-10 md:p-16 brutalist-shadow !shadow-[#000] text-center text-black relative overflow-hidden">
-      {/* Avatar floating top-right */}
-      <div className="absolute top-4 right-8 md:right-16 flex flex-col items-center gap-1 z-10">
+    <div id="contact" className="bg-primary-container brutalist-border !border-black p-6 min-[412px]:p-10 md:p-16 brutalist-shadow !shadow-[#000] text-center text-black relative overflow-hidden">
+      {/* Avatar: above the heading on small screens, floating top-right from md up */}
+      <div className="flex flex-col items-center gap-1 mb-6 md:mb-0 md:absolute md:top-4 md:right-16 z-10">
         <img
           src="/avatar.png"
           alt="Rizky"
@@ -25,7 +25,7 @@ export default function ContactForm() {
         </div>
       </div>
 
-      <h2 className="font-headline font-black text-5xl md:text-6xl uppercase tracking-tighter mb-6 text-black">
+      <h2 className="font-headline font-black text-[clamp(2.25rem,12vw,3rem)] leading-none md:text-6xl uppercase tracking-tighter mb-6 text-black">
         Let's Build Something Great
       </h2>
 
@@ -37,7 +37,7 @@ export default function ContactForm() {
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-block bg-background text-black font-headline font-black text-2xl md:text-3xl uppercase py-6 px-12 border-[4px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-x-[8px] active:translate-y-[8px] active:shadow-none transition-all"
+        className="inline-block bg-background text-black font-headline font-black text-xl min-[360px]:text-2xl md:text-3xl uppercase whitespace-nowrap py-6 px-6 sm:px-12 border-[4px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-x-[8px] active:translate-y-[8px] active:shadow-none transition-all"
         style={{ animation: "button-attention 4s ease-in-out infinite" }}
       >
         COLLABORATE ↗
