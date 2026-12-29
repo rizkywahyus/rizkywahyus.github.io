@@ -20,7 +20,7 @@ function TimelineEntry({ period, role, description, isFirst, structure, company,
               href={companyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-label text-sm tracking-normal bg-primary-container text-black border-[3px] border-black px-3 py-1 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all uppercase w-max"
+              className="font-label text-sm tracking-normal bg-primary-container text-black border-[3px] border-black px-3 py-1 press [--press:4px] dark:border-white uppercase w-max"
             >
               @ {company}
             </a>

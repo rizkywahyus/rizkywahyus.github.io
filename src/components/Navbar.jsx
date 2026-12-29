@@ -94,7 +94,7 @@ export default function Navbar() {
               onClick={() => setActiveSection(link.href.substring(1))}
               className={
                 isActive
-                  ? "text-black bg-yellow-400 border-2 border-black px-2 py-1 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                  ? "text-black bg-primary-container border-2 border-black px-2 py-1 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
                   : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all px-2 py-1"
               }
             >
@@ -108,7 +108,7 @@ export default function Navbar() {
         {/* Theme Toggle */}
         <button
           onClick={toggleTheme}
-          className="brutalist-border !border-black dark:!border-white p-2 flex items-center justify-center hover:bg-yellow-400 dark:hover:bg-yellow-400 dark:text-white dark:hover:text-black transition-colors bg-background dark:bg-[#181818]"
+          className="press brutalist-border size-12 flex items-center justify-center dark:text-white bg-background dark:bg-[#181818]"
           aria-label="Toggle dark mode"
         >
           <span className="material-symbols-outlined text-2xl">
@@ -121,7 +121,7 @@ export default function Navbar() {
           href="https://wa.me/6283834998685?text=Hi%20Rizky!%20Found%20your%20website%20and%20I'd%20love%20to%20chat%20about%20a%20potential%20project.%20Let's%20collaborate!"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden lg:inline-block bg-yellow-400 text-black font-headline font-bold uppercase brutalist-border !border-black px-6 py-2 shadow-[8px_8px_0px_0px_#000000] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-x-[8px] active:translate-y-[8px] active:shadow-none transition-all"
+          className="hidden lg:inline-block bg-primary-container text-black font-headline font-bold uppercase press brutalist-border px-6 py-2"
         >
           COLLABORATE
         </a>
@@ -129,7 +129,7 @@ export default function Navbar() {
         {/* Mobile Hamburger */}
         <button
           id="mobile-menu-toggle"
-          className="lg:hidden brutalist-border !border-black p-2 bg-yellow-400 text-black"
+          className="press brutalist-border size-12 flex lg:hidden items-center justify-center bg-primary-container text-black"
           onClick={toggleMenu}
           aria-expanded={mobileOpen}
           aria-label="Toggle navigation menu"
@@ -153,8 +153,8 @@ export default function Navbar() {
                   setMobileOpen(false);
                   setActiveSection(link.href.substring(1));
                 }}
-                className={`text-xl py-2 border-b-2 border-black dark:border-white last:border-b-0 px-2 transition-all hover:bg-yellow-400 hover:text-black dark:hover:text-black ${
-                  isActive ? "bg-yellow-400 text-black border-2 border-black" : "text-black dark:text-white"
+                className={`text-xl py-2 border-b-2 border-black dark:border-white last:border-b-0 px-2 transition-all hover:bg-primary-container hover:text-black dark:hover:text-black ${
+                  isActive ? "bg-primary-container text-black border-2 border-black" : "text-black dark:text-white"
                 }`}
               >
                 {link.label}
@@ -165,7 +165,7 @@ export default function Navbar() {
             href="https://wa.me/6283834998685?text=Hi%20Rizky!%20Found%20your%20website%20and%20I'd%20love%20to%20chat%20about%20a%20potential%20project.%20Let's%20collaborate!"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-yellow-400 text-black text-center brutalist-border !border-black px-6 py-3 shadow-[8px_8px_0px_0px_#000] mt-2"
+            className="bg-primary-container text-black text-center press brutalist-border px-6 py-3 mt-2"
           >
             COLLABORATE
           </a>

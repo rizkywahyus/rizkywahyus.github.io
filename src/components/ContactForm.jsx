@@ -37,7 +37,7 @@ export default function ContactForm() {
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-block bg-background text-black font-headline font-black text-xl min-[360px]:text-2xl md:text-3xl uppercase whitespace-nowrap py-6 px-6 sm:px-12 border-[4px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-x-[8px] active:translate-y-[8px] active:shadow-none transition-all"
+        className="inline-block bg-background text-black font-headline font-black text-xl min-[360px]:text-2xl md:text-3xl uppercase whitespace-nowrap py-6 px-6 sm:px-12 border-[4px] border-black press [--press-color:#000] hover:!animate-none active:!animate-none"
         style={{ animation: "button-attention 4s ease-in-out infinite" }}
       >
         COLLABORATE ↗

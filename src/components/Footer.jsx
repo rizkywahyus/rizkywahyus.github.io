@@ -15,7 +15,7 @@ export default function Footer() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white hover:text-yellow-400 transition-colors"
+              className="text-white hover:text-primary-container transition-colors"
             >
               {link.label}
             </a>
@@ -23,7 +23,7 @@ export default function Footer() {
         </div>
 
         {/* Tagline */}
-        <div className="text-yellow-400 underline decoration-4">
+        <div className="text-primary-container underline decoration-4">
           {SITE_CONFIG.tagline}
         </div>
       </div>
